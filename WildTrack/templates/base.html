@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WildTrack{% endblock %} · Wildlife Tracking</title>
+  <script>try{var t=localStorage.getItem("wt-theme");if(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="scroll-progress"></div>
+<nav class="navbar">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">W</span><span>Wild<span class="brand-accent">Track</span></span></a>
+  <div class="nav-links">
+    <a href="{{ url_for('home') }}">Home</a>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('live') }}">Live Monitor</a>
+      <span class="nav-user">{{ session.get('username') }}</span>
+      <a class="nav-cta" href="{{ url_for('logout') }}">Sign out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Sign in</a>
+      <a class="nav-cta" href="{{ url_for('register') }}">Get started</a>
+    {% endif %}
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme"><span class="sun">☀</span><span class="moon">☾</span></button>
+  </div>
+</nav>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">{% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}</div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><span>WildTrack · Navigation-based Wildlife Tracking System</span><span>Built for field monitoring</span></footer>
+{% block scripts %}{% endblock %}
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+</body>
+</html>

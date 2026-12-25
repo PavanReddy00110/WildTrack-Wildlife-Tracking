@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Live monitor{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+{% block content %}
+<section class="page-wrap live-wrap">
+  <div class="page-heading"><div><div class="eyebrow"><span class="pulse-dot"></span> DEVICE TELEMETRY</div><h1>Live field monitor</h1><p>Incoming serial data from your GPS tracking device.</p></div><div class="live-actions"><span id="serial-status" class="connection-pill offline"><i></i> Connecting…</span><button id="start-btn" class="btn btn-primary">Start tracking</button><button id="stop-btn" class="btn btn-quiet" disabled>Stop session</button></div></div>
+  <div class="telemetry-grid">
+    <article class="telemetry-card"><div class="telemetry-top"><span>GPS POSITION</span><span class="metric-icon">⌖</span></div><div class="metric-main" id="gps-status">Waiting…</div><div class="metric-sub" id="coordinates">Latitude — · Longitude —</div><div class="metric-sub device-coordinate-note" id="device-gps-coordinates">Device GPS: waiting for serial data</div></article>
+    <article class="telemetry-card"><div class="telemetry-top"><span>MOVEMENT</span><span class="metric-icon">↗</span></div><div class="metric-main" id="movement-value">—</div><div class="metric-sub" id="movement-sub">Awaiting device data</div></article>
+    <article class="telemetry-card"><div class="telemetry-top"><span>GEOFENCING</span><span class="metric-icon">◎</span></div><div class="metric-main" id="geofence-value">—</div><div class="metric-sub" id="geofence-sub">Awaiting device data</div></article>
+    <article class="telemetry-card"><div class="telemetry-top"><span>BATTERY VOLTAGE</span><span class="metric-icon">ϟ</span></div><div class="metric-main" id="voltage-value">— <small>V</small></div><div class="metric-sub">Live battery voltage</div></article>
+    <article class="telemetry-card battery-card"><div class="telemetry-top"><span>BATTERY CHARGE</span><span class="metric-icon">▰</span></div><div class="battery-row"><div class="metric-main" id="battery-value">—<small>%</small></div><div class="battery-track"><div id="battery-bar"></div></div></div><div class="metric-sub">Percentage reported by device</div></article>
+  </div>
+  <div class="live-columns">
+    <div class="content-card map-panel">
+      <div class="card-heading"><div><h2>Location map</h2><p id="map-caption">Select Device GPS or Website location.</p></div><span class="subtle-tag">LIVE MAP</span></div>
+      <div class="location-source-control">
+        <div><strong>Location source</strong><p>Switch manually between the tracking device GPS and this website's browser location.</p></div>
+        <label class="source-switch" for="location-source-toggle">
+          <span id="gps-source-label" class="source-option active">Device GPS</span>
+          <input type="checkbox" id="location-source-toggle" aria-label="Switch location source">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span id="web-source-label" class="source-option">Website location</span>
+        </label>
+      </div>
+      <div id="live-map"></div>
+      <div class="map-legend"><span><i class="legend-animal"></i> Device GPS</span><span><i class="legend-browser"></i> Website/browser location</span></div>
+    </div>
+    <div class="content-card activity-panel"><div class="card-heading"><div><h2>Device activity</h2><p>Latest serial communication details.</p></div></div><div class="activity-list"><div><span>Serial port</span><strong>{{ serial_port }} · {{ baud_rate }} baud</strong></div><div><span>Last received</span><strong id="last-received">—</strong></div><div><span>Selected source</span><strong id="gps-source">Device GPS</strong></div><div><span>Tracking session</span><strong id="tracking-session">Not started</strong></div></div><div class="notice-box"><strong>Website location</strong><p>Website location uses this computer or phone browser location. It is not the animal's GPS position and is never saved as an animal tracking point.</p><p class="small-muted" id="browser-location-status">Switch to Website location to request browser permission.</p></div><div class="raw-box"><span>RAW SERIAL DATA</span><code id="raw-data">No data received yet.</code></div></div>
+  </div>
+  <div class="content-card serial-help"><strong>Expected serial format</strong><code>latitude,longitude,movement,geofencing,voltage,battery_percentage</code><span>Example: 0.000000,0.000000,1,0,11.95,86</span></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/live.js') }}"></script>
+{% endblock %}

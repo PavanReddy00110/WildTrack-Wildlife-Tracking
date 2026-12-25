@@ -1,0 +1,13 @@
+{% extends "auth.html" %}
+{% block title %}Create account{% endblock %}
+{% block auth_content %}
+<div class="eyebrow">GET STARTED</div><h2>Create your account</h2><p class="auth-sub">Set up your personal tracking workspace.</p>
+<form method="post" class="auth-form">
+  <label>Username<input name="username" type="text" placeholder="Choose a username" required maxlength="40" autocomplete="username"></label>
+  <label>Email address<input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+  <label>Password<input name="password" type="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password"></label>
+  <label>Confirm password<input name="confirm_password" type="password" placeholder="Enter password again" required minlength="8" autocomplete="new-password"></label>
+  <button class="btn btn-primary btn-full" type="submit">Create account <span>↗</span></button>
+</form>
+<p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+{% endblock %}

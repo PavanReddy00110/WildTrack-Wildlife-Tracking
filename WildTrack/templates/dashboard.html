@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <div class="page-heading"><div><div class="eyebrow">YOUR FIELD WORKSPACE</div><h1>Tracking dashboard</h1><p>Review previous tracking sessions and recorded GPS routes.</p></div><a class="btn btn-primary" href="{{ url_for('live') }}">＋ New live session</a></div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">TRACKING SESSIONS</div><div class="stat-value">{{ total_sessions }}</div><div class="stat-foot">Your saved sessions</div></div>
+    <div class="stat-card"><div class="stat-label">RECEIVED RECORDS</div><div class="stat-value">{{ total_records }}</div><div class="stat-foot">Serial telemetry samples</div></div>
+    <div class="stat-card"><div class="stat-label">GPS ROUTES</div><div class="stat-value">{{ sessions|selectattr('gps_count')|list|length }}</div><div class="stat-foot">Sessions with valid GPS points</div></div>
+  </div>
+  <div class="content-card">
+    <div class="card-heading"><div><h2>Previous tracking sessions</h2><p>GPS points with valid coordinates are shown on each route map.</p></div><span class="subtle-tag">PRIVATE TO YOUR ACCOUNT</span></div>
+    {% if sessions %}
+    <div class="table-scroll"><table class="session-table"><thead><tr><th>SESSION</th><th>STARTED</th><th>RECORDS</th><th>GPS POINTS</th><th>STATUS</th><th></th></tr></thead><tbody>
+    {% for item in sessions %}
+      <tr><td><strong>#WT-{{ "%04d"|format(item.id) }}</strong></td><td>{{ item.started_at.replace('T',' ') }}</td><td>{{ item.record_count }}</td><td>{{ item.gps_count or 0 }}</td><td>{% if item.ended_at %}<span class="status-pill muted">COMPLETED</span>{% else %}<span class="status-pill">SESSION OPEN</span>{% endif %}</td><td class="actions-cell"><a href="{{ url_for('tracking_map', tracking_id=item.id) }}">View map ↗</a><a href="{{ url_for('export_csv', tracking_id=item.id) }}">CSV ↓</a></td></tr>
+    {% endfor %}
+    </tbody></table></div>
+    {% else %}
+      <div class="empty-state"><div class="empty-icon">⌖</div><h3>No tracking sessions yet</h3><p>Start a live session to begin saving device readings to your account.</p><a class="btn btn-primary" href="{{ url_for('live') }}">Open live monitor</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

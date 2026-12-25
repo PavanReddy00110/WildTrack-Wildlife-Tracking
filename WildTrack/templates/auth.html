@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside"><div class="eyebrow"><span class="pulse-dot"></span> WILDTRACK PLATFORM</div><h1>Field insight,<br><span class="gradient-text">made clearer.</span></h1><p>Sign in to view your tracking history or create an account to begin recording field sessions.</p><div class="aside-points"><span>⌖ GPS route history</span><span>↗ Live device telemetry</span><span>◎ Geofence monitoring</span></div></div>
+  <div class="auth-card">
+    <div class="auth-mark">W</div>
+    {% block auth_content %}{% endblock %}
+  </div>
+</section>
+{% endblock %}

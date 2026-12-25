@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse-dot"></span> GPS + IoT FIELD MONITORING</div>
+    <h1>Understand movement.<br><span class="gradient-text">Protect wildlife.</span></h1>
+    <p class="hero-lead">A navigation-based wildlife tracking platform that brings GPS position, movement activity, geofence status and battery health into one clear monitoring workspace.</p>
+    <div class="hero-actions">
+      {% if session.get('user_id') %}
+        <a class="btn btn-primary" href="{{ url_for('live') }}">Open live monitor <span>↗</span></a>
+        <a class="btn btn-quiet" href="{{ url_for('dashboard') }}">View dashboard</a>
+      {% else %}
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Create an account <span>↗</span></a>
+        <a class="btn btn-quiet" href="{{ url_for('login') }}">Sign in</a>
+      {% endif %}
+    </div>
+    <div class="hero-note"><span class="note-icon">◎</span> GPS coordinates · Motion detection · Geofencing · Battery telemetry</div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-glow"></div>
+    <div class="map-card">
+      <div class="map-top"><div><span class="live-dot"></span> FIELD OVERVIEW</div><span class="map-tag">DEMO VIEW</span></div>
+      <div class="map-art">
+        <svg viewBox="0 0 560 360" role="img" aria-label="Illustrative topographic tracking map">
+          <defs><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#d8e5d7" stroke-width="1"/></pattern></defs>
+          <rect width="560" height="360" fill="#eaf1e7"/><rect width="560" height="360" fill="url(#grid)"/>
+          <path class="m-a" d="M-20 240 C70 190 105 280 190 220 S320 130 390 190 S490 240 590 145" fill="none" stroke="#c5d9bf" stroke-width="50" opacity=".6"/>
+          <path class="m-b" d="M-10 75 C80 20 130 120 220 75 S370 20 440 90 S520 120 590 70" fill="none" stroke="#d4e4c9" stroke-width="35"/>
+          <path class="m-c" d="M20 300 C110 255 130 120 240 160 S350 280 455 180 S520 100 550 45" fill="none" stroke="#b1c9a7" stroke-width="2" stroke-dasharray="5 8"/>
+          <path class="m-track" d="M70 275 Q145 235 180 185 T295 140 T405 170 T490 75" fill="none" stroke="#2b7657" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+          <circle cx="70" cy="275" r="8" fill="#fff" stroke="#2b7657" stroke-width="4"/><circle class="m-end" cx="490" cy="75" r="9" fill="#e87952" stroke="#fff" stroke-width="4"/>
+          <circle class="m-ping" cx="295" cy="140" r="22" fill="#2b7657" opacity=".12"/><circle cx="295" cy="140" r="6" fill="#2b7657"/>
+          <g class="m-label" fill="#64806a" font-family="sans-serif" font-size="11"><text x="35" y="310">START</text><text x="454" y="52">LAST POSITION</text><text x="315" y="135">TRACK</text></g>
+          <g class="m-contour" fill="none" stroke="#91ad8d" stroke-width="1.5" opacity=".65"><path d="M15 120 Q80 65 145 120 T275 120 T405 115 T550 120"/><path d="M15 135 Q80 80 145 135 T275 135 T405 130 T550 135"/><path d="M15 150 Q80 95 145 150 T275 150 T405 145 T550 150"/></g>
+        </svg>
+      </div>
+      <div class="map-bottom"><span><i class="legend-point"></i> Tracking path</span><span>Illustrative map preview</span></div>
+    </div>
+    <div class="floating-stat"><span class="float-icon">⌁</span><div><small>FIELD SIGNAL</small><strong>Connected telemetry</strong></div><span class="status-pill">READY</span></div>
+  </div>
+</section>
+<section class="feature-section">
+  <div class="section-heading"><div class="eyebrow">PLATFORM CAPABILITIES</div><h2>Everything important, in one view.</h2><p>Designed around the data your tracking device transmits.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card"><div class="feature-icon green">⌖</div><h3>GPS location</h3><p>Plot valid latitude and longitude points and review recorded routes on a map.</p></article>
+    <article class="feature-card"><div class="feature-icon blue">↗</div><h3>Movement status</h3><p>See whether movement is detected or the animal is currently idle.</p></article>
+    <article class="feature-card"><div class="feature-icon amber">◎</div><h3>Geofence alerts</h3><p>Understand whether the device reports inside or outside the configured fence.</p></article>
+    <article class="feature-card"><div class="feature-icon violet">▰</div><h3>Battery health</h3><p>Monitor live battery voltage and the percentage reported by your device.</p></article>
+  </div>
+</section>
+<section class="bottom-cta"><div><div class="eyebrow">WILDLIFE TRACKING WORKSPACE</div><h2>Turn device data into a clear field picture.</h2></div><a class="btn btn-primary" href="{{ url_for('register') }}">Start tracking <span>↗</span></a></section>
+{% endblock %}
